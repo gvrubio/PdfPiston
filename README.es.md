@@ -2,6 +2,10 @@
 
 [English](README.md) | **Español**
 
+<a href="https://ko-fi.com/guillermovidal"><img src="https://storage.ko-fi.com/cdn/kofi3.png" alt="Invítame a un café en Ko-fi" height="40"></a>
+
+![La ventana de PdfPiston en Windows](Screenshot.png)
+
 Un compresor de PDF con una interfaz de usuario que mis compañeros definieron como «soviética».
 
 Lleva al límite lo técnicamente posible en la compresión de PDF, usando todos los trucos disponibles para que tu PDF quede

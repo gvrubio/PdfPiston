@@ -2,6 +2,10 @@
 
 **English** | [Español](README.es.md)
 
+<a href="https://ko-fi.com/guillermovidal"><img src="https://storage.ko-fi.com/cdn/kofi3.png" alt="Buy me a coffee on Ko-fi" height="40"></a>
+
+![The PdfPiston window on Windows](Screenshot.png)
+
 A PDF compressor with a user interface that my colleagues defined as "Soviet".
 
 It pushes the boundaries of what is technically possible when compressing PDFs, using every trick available to make your PDF

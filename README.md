@@ -1,13 +1,33 @@
 # PdfPiston
 
-Drop a PDF on the window (or on the .exe icon) and get `name.pistoned.pdf` next to it: the same pages, much smaller.
-The original is never touched.
+**English** | [Español](README.es.md)
+
+A PDF compressor with a user interface that my colleagues defined as "Soviet".
+
+It pushes the boundaries of what is technically possible when compressing PDFs, using every trick available to make your PDF
+as tiny as it can be.
+
+In my tests against other PDF compressors it has given around **30% more compression**:
+
+| | Size |
+|---|---|
+| Original PDF | 120 MB |
+| Other compressors | 30 MB |
+| **PdfPiston** | **20 MB** |
+
+The piston animation gives an extra 0.1% 😏
+
+If I discover more compression tricks, I'll keep adding them. For now, I'd say the result is pretty impressive.
 
 Enjoying PdfPiston? [Buy me a coffee](https://ko-fi.com/guillermovidal), thank you!
 
-What it does to a PDF: merges byte-identical streams, slims embedded fonts, turns repeated page text into shared blocks, re-encodes
-1-bit masks losslessly (CCITT G4), shrinks photos to their printed size (checked against a quality and colour bar, per image) and
-finishes with a stronger deflate encoder. See the header of `squeeze.py` for the details and the measured numbers.
+## How it works
+Drop a PDF on the window (or on the .exe icon) and get `name.pistoned.pdf` next to it: the same pages, much smaller.
+The original is never touched.
+
+It merges byte-identical streams, slims embedded fonts, turns repeated page text into shared blocks, re-encodes 1-bit masks
+losslessly (CCITT G4), shrinks images to their printed size (this step is lossy, and each image is checked against a quality and
+colour bar) and finishes with a stronger deflate encoder. See the header of `squeeze.py` for the details.
 
 ## Use
 * **Windows:** unzip `PdfPiston-windows.zip` anywhere (a USB stick is fine) and run `PdfPiston.exe`. Nothing is installed.

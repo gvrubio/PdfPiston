@@ -49,13 +49,13 @@ class App:
             try: import ctypes; ctypes.windll.shcore.SetProcessDpiAwareness(1)  # crisp, not blurry-scaled, on high-resolution screens
             except Exception: pass
         self.root = TkinterDnD.Tk() if TkinterDnD else tk.Tk()
-        self.root.title("PdfPiston"); self.root.geometry("640x470"); self.root.minsize(560, 330)
+        self.root.title("PdfPiston")
         try: self.root.iconbitmap(os.path.join(getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__))), "piston.ico"))
         except Exception: pass
         self.engine = None            # the squeeze module, imported in the background so the window appears at once
         self.queue, self.busy, self.P, self.t_job, self.finished, self.ready, self.rest = [], False, None, 0.0, False, False, 0.0
         self.extra, self.details, self.ppi = tk.BooleanVar(value=True), tk.BooleanVar(value=False), tk.StringVar(value="150")
-        self.build()
+        self.build(); self.fit()
         self.root.bind("<Key-d>", lambda e: self.toggle_details()); self.root.bind("<Key-D>", lambda e: self.toggle_details())
         if TkinterDnD:
             self.root.drop_target_register(DND_FILES); self.root.dnd_bind("<<Drop>>", self.on_drop)
@@ -65,6 +65,12 @@ class App:
         self.tick()
 
     # ---------- layout
+    def fit(self):
+        """window size follows the screen scaling and is never narrower than its content"""
+        r = self.root; r.update_idletasks(); s = max(1.0, r.winfo_fpixels("1i") / 96)
+        w, h = max(int(640 * s), r.winfo_reqwidth()), max(int(470 * s), r.winfo_reqheight())
+        r.geometry(f"{w}x{h}"); r.minsize(r.winfo_reqwidth(), r.winfo_reqheight())
+
     def build(self):
         r = self.root; pad = dict(padx=16)
         head = ttk.Frame(r); head.pack(fill="x", padx=16, pady=(12, 0))
@@ -83,8 +89,9 @@ class App:
         ttk.Label(opts, text="Max image ppi").pack(side="left", padx=(18, 4))  # pixels per printed inch: lower = smaller file, softer images
         ttk.Spinbox(opts, from_=0, to=1200, increment=10, width=5, textvariable=self.ppi).pack(side="left")
         ttk.Label(opts, text="(0 = no cap)", foreground="#666").pack(side="left", padx=(4, 0))
-        ttk.Checkbutton(opts, text="Details (D)", variable=self.details, command=self.apply_details).pack(side="right")
-        self.show = ttk.Button(opts, text="Show in folder", command=self.on_show); self.last_out = None
+        more = ttk.Frame(r); more.pack(fill="x", padx=16, pady=(0, 6))  # own row: beside the options it got cut off on Windows
+        ttk.Checkbutton(more, text="Details (D)", variable=self.details, command=self.apply_details).pack(side="left")
+        self.show = ttk.Button(more, text="Show in folder", command=self.on_show); self.last_out = None
         self.log = tk.Text(r, height=10, font=("TkFixedFont", 9), state="disabled", wrap="none")  # technical view, hidden until asked for
         self.draw_idle()
 
@@ -153,7 +160,7 @@ class App:
         if res[0] == "ok":
             _, src, dst, old, new, secs = res
             self.status.config(text=f"{name} → {os.path.basename(dst)}\n{mb(old)} → {mb(new)}  ({100 * (1 - new / old):.0f}% smaller)  in {hms(secs)}", foreground="#1b5e20")
-            self.last_out = dst; self.show.pack(side="left", padx=12); self.rest = 1.0
+            self.last_out = dst; self.show.pack(side="right"); self.rest = 1.0
         else: self.status.config(text=f"{name}: {res[2]}", foreground="#b71c1c"); self.rest = 0.0
         self.P = None; self.next_job()
         if not self.busy: self.over.config(text=""); self.step_lbl.config(text="")

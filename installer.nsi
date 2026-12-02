@@ -2,7 +2,7 @@
 ; Silent:  PdfPiston-Setup.exe /S /CurrentUser     or (from an admin prompt)  /S /AllUsers     [/D=C:\some\dir  last]
 Unicode True
 !ifndef VERSION
-  !define VERSION "1.0.0"
+  !define VERSION "1.0.1"
 !endif
 !define APP "PdfPiston"
 !define UNKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}"

@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+build/
+dist/
+*.zip
+*.spec
+*.part
+# test documents stay out of the repository
+*.pdf

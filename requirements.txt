@@ -1,0 +1,9 @@
+# runtime (everything the app needs; PyInstaller bundles these into PdfPiston.exe)
+pikepdf>=9
+pillow
+numpy
+fonttools
+zopfli
+tkinterdnd2
+# build
+pyinstaller

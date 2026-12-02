@@ -1,0 +1,25 @@
+# Builds the portable Windows app on GitHub's Windows machines (no Windows PC needed).
+# Run it from the Actions tab ("Run workflow"), or push a tag like v1.0; the zip appears under the run's Artifacts.
+name: build-windows
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install NSIS
+        run: choco install nsis -y --no-progress
+      - name: Build
+        shell: cmd
+        run: build_windows.bat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PdfPiston-windows
+          path: |
+            PdfPiston-windows.zip
+            dist/PdfPiston-Setup.exe

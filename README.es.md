@@ -7,7 +7,7 @@ Un compresor de PDF con una interfaz de usuario que mis compañeros definieron c
 Lleva al límite lo técnicamente posible en la compresión de PDF, usando todos los trucos disponibles para que tu PDF quede
 lo más pequeño posible.
 
-En las pruebas que hice frente a otros compresores de PDF ha logrado alrededor de un **30 % más de compresión**:
+En las pruebas que hice frente a otros compresores de PDF logró alrededor de un **30 % más de compresión**:
 
 | | Tamaño |
 |---|---|

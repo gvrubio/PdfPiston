@@ -59,6 +59,7 @@ def main(out):
         (lic / "TclTk").mkdir(exist_ok=True); shutil.copy2(f, lic / "TclTk" / f"{f.parent.name}-license.terms")
     if not (lic / "TclTk").exists(): missing.append("Tcl/Tk")
     (lic / "THIRD-PARTY-NOTICES.txt").write_text(NOTICE, encoding="utf-8")
+    shutil.copy2(Path(__file__).with_name("LICENSE"), lic / "PdfPiston-GPL-3.0.txt")
     # self-check: the shipped 7za must do what squeeze.py asks of it
     data = b"PdfPiston " * 500
     gz = subprocess.run([out / "7za.exe", "a", "-tgzip", "-mx=9", "-si", "-so", "x.gz"], input=data, capture_output=True, check=True).stdout

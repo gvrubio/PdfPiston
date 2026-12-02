@@ -54,3 +54,7 @@ colour bar) and finishes with a stronger deflate encoder. See the header of `squ
   7-Zip is licensed under the GNU LGPL, https://www.7-zip.org
 * Self-check: `python squeeze.py --selftest`.
 * The terminal tool is `squeeze.py`.
+
+## License
+PdfPiston is free software under the [GNU General Public License v3.0](LICENSE). The bundled third-party parts keep their own
+licences.

@@ -59,3 +59,7 @@ silenciosa: `/S /CurrentUser` o `/S /AllUsers`. El zip no necesita instalación.
   compartas la aplicación. 7-Zip tiene licencia GNU LGPL, https://www.7-zip.org
 * Autocomprobación: `python squeeze.py --selftest`.
 * La herramienta de terminal es `squeeze.py`.
+
+## Licencia
+PdfPiston es software libre bajo la [Licencia Pública General de GNU v3.0](LICENSE). Los componentes de terceros incluidos
+conservan sus propias licencias.
